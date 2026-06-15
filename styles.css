@@ -1,0 +1,240 @@
+/*===============================================*/
+/* VARIABLES & THÈME                             */
+/*===============================================*/
+:root {
+  --main-color: #acbc87;
+  --main-color-dark: #817a52;
+  --main-color-light: #f3eedd;
+  --background-right: url(src/right.jpg);
+  --background-left: url(src/left.jpg);
+  --background-header: url(src/header.png);
+  --shadow: 0mm 0mm 0.2pt var(--main-color-dark);
+  --opacity-cv: 0.8;
+  --opacity-lm: 0.6;
+}
+
+/*===============================================*/
+/* POLICES                                       */
+/*===============================================*/
+@font-face {
+  font-family: "Hylia";
+  src: url(src/HyliaSerifGamma-Regular.otf);
+}
+
+/*===============================================*/
+/* RESET & BASE                                  */
+/*===============================================*/
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #000;
+}
+
+body {
+  position: relative;
+  background-color: #fff;
+  background-size: 100%;
+
+  height: 297mm;
+  width: 210mm;
+  margin: 0;
+  padding: 0;
+  font-family: "Arial", sans-serif;
+  font-size: 8pt;
+}
+
+body.cv {
+  display: flex;
+}
+
+body.lm {
+  display: block;
+}
+
+body.lm {
+  /* background-image: url(src/bg-b.jpg); */
+}
+
+/*===============================================*/
+/* TYPOGRAPHIE - TITRES                          */
+/*===============================================*/
+h1 {
+  color: var(--main-color-dark);
+}
+
+h1, h2, h3, h4 {
+  font-family: "Hylia", serif;
+}
+
+h2, h3 {
+  color: var(--main-color);
+  /* text-shadow: var(--shadow); */
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  font-weight: normal;
+  margin-top: 0;
+}
+
+h1 { margin-top: .5em; }
+h1 { font-size: 4.5em; }
+h2 { font-size: 2.1em; }
+h3 { font-size: 1.7em; }
+h4 { margin-bottom: .5em; margin-top: .5em; }
+
+body.lm h1 {
+  font-size: 3em;
+}
+
+/*===============================================*/
+/* ÉLÉMENTS STRUCTURELS                          */
+/*===============================================*/
+hr {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  border: none;
+  border-top: 1pt solid var(--main-color-dark);
+}
+
+hr:last-child {
+  display: none;
+}
+
+br {
+  margin: 1.5pt;
+}
+
+/*===============================================*/
+/* MISE EN PAGE - COLONNES                       */
+/*===============================================*/
+
+/* Colonne gauche */
+.left {
+  position: relative;
+  overflow: hidden;
+  width: 30%;
+  height: 100%;
+  background-color: var(--main-color-light);
+  z-index: 0;
+}
+
+/* .left::before {
+  content: "";
+  position: absolute;
+  inset: -150%;
+  background: var(--background-left);
+  background-size: 60%;
+  transform: rotate(30deg);
+  opacity: 0.12;
+  z-index: -1;
+} */
+
+div[c] {
+  padding: 7mm;
+  padding-top: 7mm;
+}
+
+div[l] {
+  text-align: left;
+  line-height: 90%;
+}
+
+div[r] {
+  text-align: right;
+  line-height: 90%;
+}
+
+.address, .recipient {
+  display: inline-block;
+  width: 50%;
+  vertical-align: top;
+}
+
+.letter p {
+  text-align: justify;
+  text-indent: 2em;
+}
+
+/* Colonne droite */
+.right {
+  position: relative;
+  padding: 12mm;
+  padding-top: 0;
+  width: 70%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255,255,255,var(--opacity-cv)), rgba(255,255,255,var(--opacity-cv))),
+    var(--background-right);
+  background-size: cover;
+}
+
+.header {
+  position: relative;
+  display: flow-root;
+  border-image-source: var(--background-header);
+  border-image-slice: 0 33% fill;
+  border-image-width: 0 25% auto;
+  border-image-repeat: stretch;
+}
+
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, var(--opacity-lm));
+  z-index: 1;
+}
+
+.header > * {
+  position: relative;
+  z-index: 2;
+}
+
+.letter {
+  font-size: 11pt;
+  padding: 10mm;
+}
+
+/*===============================================*/
+/* LISTES                                        */
+/*===============================================*/
+ul {
+  margin: 0px;
+  padding-left: 5mm;
+}
+
+/*===============================================*/
+/* TABLEAUX                                      */
+/*===============================================*/
+table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+tr + tr td, tr + tr th {
+  padding-top: 1.5em;
+}
+
+td:nth-child(1), th:nth-child(1) { width: 25%; }
+td:nth-child(2), th:nth-child(2) { width: 75%; }
+
+table * {
+  text-align: left;
+  padding: 0;
+}
+
+td, th {
+  vertical-align: top;
+  font-weight: normal;
+}
+
+/*===============================================*/
+/* SECTIONS SPÉCIFIQUES                          */
+/*===============================================*/
+div[section="personnalité"] ul {
+  font-size: 1.3em;
+}
